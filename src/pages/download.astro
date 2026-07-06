@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Terminal from '../components/Terminal.astro';
+import Button from '../components/Button.astro';
+const GITHUB = 'https://github.com/kenhayward/Diariz';
+const RELEASES = GITHUB + '/releases';
+---
+<Base title="Download - Diariz" active="download" description="Run Diariz yourself: one docker compose command for the full stack, plus the Windows desktop app.">
+  <header class="glow-hero relative text-center pt-[70px] pb-9 overflow-hidden">
+    <div class="relative max-w-[1140px] mx-auto px-6">
+      <Eyebrow>Download & self-host</Eyebrow>
+      <h1 class="text-[3rem] font-black tracking-[-0.03em] mt-4 mb-3.5">Up and running <span class="grad">in one command</span></h1>
+      <p class="text-mut text-[1.12rem] max-w-[40rem] mx-auto">The whole stack - web, API, Postgres, Redis, storage, and the GPU worker - runs as a single Compose project.</p>
+    </div>
+  </header>
+
+  <section class="py-12">
+    <div class="max-w-[1140px] mx-auto px-6">
+      <h2 class="text-[1.6rem] font-extrabold tracking-[-0.02em] mb-4 text-center">Docker Compose</h2>
+      <Terminal><span style="color:#6e7681"># clone and start everything</span>
+<span style="color:#6e7681">$</span> git clone https://github.com/kenhayward/Diariz
+<span style="color:#6e7681">$</span> cd Diariz/deploy
+<span style="color:#6e7681">$</span> cp .env.example .env   <span style="color:#6e7681"># set JWT_KEY, CALLBACK_SECRET, HF_TOKEN, seed user</span>
+<span style="color:#6e7681">$</span> docker compose up -d   <span style="color:#6e7681"># web UI on :8081, API on :8080</span></Terminal>
+      <p class="text-mut text-center text-[0.9rem] mt-4">Diarization needs a Hugging Face token with the pyannote terms accepted. GPU (NVIDIA) is recommended; CPU works with <code>WORKER_DEVICE=cpu</code>. AMD ROCm has an experimental compose file.</p>
+      <div class="text-center mt-6">
+        <Button href={GITHUB} variant="ghost">&#9733; View on GitHub</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-bg2 border-y border-line">
+    <div class="max-w-[1140px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-[18px]">
+      <div class="bg-card border border-line rounded-2xl p-7">
+        <h3 class="text-tx font-semibold text-[1.15rem] mb-1.5">Windows desktop app</h3>
+        <p class="text-mut text-[0.92rem] mb-4">A system-tray shell that captures your mic and Windows system/loopback audio, records from the tray, and auto-updates. Point it at your server on first run.</p>
+        <Button href={RELEASES}>Download installer</Button>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-7">
+        <h3 class="text-tx font-semibold text-[1.15rem] mb-1.5">Requirements</h3>
+        <ul class="text-mut text-[0.92rem] list-none flex flex-col gap-2">
+          <li class="flex gap-2.5"><span class="text-teal">&#10003;</span> Docker (+ NVIDIA Container Toolkit for the GPU worker)</li>
+          <li class="flex gap-2.5"><span class="text-teal">&#10003;</span> A Hugging Face token (pyannote terms accepted)</li>
+          <li class="flex gap-2.5"><span class="text-teal">&#10003;</span> Any OpenAI-compatible LLM endpoint for summaries/chat (optional, can be local)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
