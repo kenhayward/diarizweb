@@ -1,0 +1,6 @@
+---
+const { class: cls = '' } = Astro.props;
+---
+<span class:list={["text-[0.75rem] tracking-[0.18em] uppercase font-bold text-teal-lt", cls]}>
+  <slot />
+</span>

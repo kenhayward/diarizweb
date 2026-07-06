@@ -1,0 +1,12 @@
+---
+interface Props { class?: string; }
+const { class: cls = '' } = Astro.props;
+---
+<div class:list={["max-w-[560px] mx-auto text-left rounded-xl overflow-hidden border border-line", cls]} style="background:#010409; box-shadow:0 30px 60px #000a">
+  <div class="flex gap-1.5 px-3.5 py-2.5 border-b border-line" style="background:#0d1117">
+    <i class="w-[11px] h-[11px] rounded-full" style="background:#ff5f56"></i>
+    <i class="w-[11px] h-[11px] rounded-full" style="background:#ffbd2e"></i>
+    <i class="w-[11px] h-[11px] rounded-full" style="background:#27c93f"></i>
+  </div>
+  <pre class="px-4.5 py-4 text-[0.86rem] whitespace-pre-wrap" style="font-family:ui-monospace,Menlo,Consolas,monospace;color:#7ee787;padding:16px 18px"><slot /></pre>
+</div>
