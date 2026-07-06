@@ -4,7 +4,7 @@ set -euo pipefail
 # Load config (DEPLOY_HOST, DEPLOY_DIR, WEB_PORT, IMAGE)
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
 : "${DEPLOY_HOST:?set DEPLOY_HOST in .env}"
-: "${DEPLOY_DIR:=~/diariz-web}"
+: "${DEPLOY_DIR:=diariz-web}"
 : "${IMAGE:=diariz-web:latest}"
 
 echo "==> Building site"

@@ -31,7 +31,9 @@ cp .env.example .env   # set DEPLOY_HOST, DEPLOY_DIR, WEB_PORT
 ```
 
 On Windows, run `deploy.cmd` instead (same steps, using OpenSSH `ssh`/`scp` and a temp tar
-file to ship the image):
+file to ship the image). It assumes the **node also runs Windows** (its SSH default shell is
+`cmd.exe`), so keep `DEPLOY_DIR` a plain name (no `~`, no leading `/`) - relative to the SSH
+login home:
 
 ```bat
 copy .env.example .env
