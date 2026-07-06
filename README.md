@@ -27,7 +27,15 @@ terminates TLS and proxies to the container's `WEB_PORT`):
 
 ```bash
 cp .env.example .env   # set DEPLOY_HOST, DEPLOY_DIR, WEB_PORT
-./deploy.sh            # build -> docker save | ssh docker load -> compose up -d
+./deploy.sh            # macOS/Linux: build -> docker save | ssh docker load -> compose up -d
+```
+
+On Windows, run `deploy.cmd` instead (same steps, using OpenSSH `ssh`/`scp` and a temp tar
+file to ship the image):
+
+```bat
+copy .env.example .env
+deploy.cmd
 ```
 
 The container serves plain HTTP on `WEB_PORT` (default 8088). Point the external nginx
