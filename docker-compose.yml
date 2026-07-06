@@ -1,0 +1,8 @@
+name: diariz-web
+services:
+  web:
+    image: diariz-web:latest
+    container_name: diariz-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8088}:80"
