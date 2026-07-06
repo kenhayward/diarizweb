@@ -1,0 +1,25 @@
+---
+interface Props { active?: string; }
+const { active } = Astro.props;
+const GITHUB = 'https://github.com/kenhayward/Diariz';
+const links = [
+  { key: 'features', label: 'Features', href: '/features' },
+  { key: 'screenshots', label: 'Screenshots', href: '/screenshots' },
+  { key: 'licensing', label: 'Licensing', href: '/licensing' },
+  { key: 'download', label: 'Download', href: '/download' },
+];
+---
+<nav class="sticky top-0 z-30 backdrop-blur border-b border-line" style="background:#080b11cc">
+  <div class="max-w-[1140px] mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2.5 font-extrabold text-lg text-tx">
+      <img src="/logo.png" alt="Diariz" width="34" height="34" />
+      Diariz
+    </a>
+    <div class="hidden md:flex gap-6 items-center text-mut font-semibold text-[0.92rem]">
+      {links.map((l) => (
+        <a href={l.href} class:list={["hover:text-white", active === l.key && "text-white"]}>{l.label}</a>
+      ))}
+      <a href={GITHUB} class="btn btn-ghost !py-2 !px-4">&#9733; GitHub</a>
+    </div>
+  </div>
+</nav>
