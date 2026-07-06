@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Pill from '../components/Pill.astro';
+import Terminal from '../components/Terminal.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Step from '../components/Step.astro';
+import { features } from '../data/features.ts';
+const GITHUB = 'https://github.com/kenhayward/Diariz';
+---
+<Base>
+  <!-- HERO -->
+  <header class="glow-hero relative text-center pt-[90px] pb-[70px] overflow-hidden">
+    <div class="relative z-10 max-w-[1140px] mx-auto px-6">
+      <Pill><b class="text-teal-lt">Open source</b> &middot; AGPLv3 &middot; Self-hosted</Pill>
+      <h1 class="text-[3.4rem] leading-[1.05] font-black tracking-[-0.03em] my-5">Own your <span class="grad">meeting transcripts.</span></h1>
+      <p class="text-[1.18rem] text-mut max-w-[40rem] mx-auto mb-7">Record, transcribe with speaker diarization, summarize, and chat across every meeting - running entirely on hardware you control. No cloud. No per-seat fees. No audio ever leaving your walls.</p>
+      <div class="flex gap-3.5 justify-center flex-wrap">
+        <Button href="/download">Get started</Button>
+        <Button href={GITHUB} variant="ghost">&#9733; Star on GitHub</Button>
+      </div>
+      <Terminal class="mt-9"><span style="color:#6e7681"># one command to run the whole stack</span>
+<span style="color:#6e7681">$</span> git clone https://github.com/kenhayward/Diariz
+<span style="color:#6e7681">$</span> cd Diariz/deploy && docker compose up -d</Terminal>
+      <div class="flex gap-6 justify-center flex-wrap mt-9 text-mut text-[0.85rem] font-semibold">
+        <span class="flex items-center gap-1.5"><i class="w-1.5 h-1.5 rounded-full bg-teal"></i> Speaker diarization</span>
+        <span class="flex items-center gap-1.5"><i class="w-1.5 h-1.5 rounded-full bg-teal"></i> Runs on GPU or CPU</span>
+        <span class="flex items-center gap-1.5"><i class="w-1.5 h-1.5 rounded-full bg-teal"></i> Your data stays yours</span>
+        <span class="flex items-center gap-1.5"><i class="w-1.5 h-1.5 rounded-full bg-teal"></i> Connect Claude via MCP</span>
+      </div>
+      <p class="mt-5"><a href="/screenshots" class="text-teal-lt hover:text-white font-semibold text-[0.9rem]">Watch the tour &rarr;</a></p>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="py-[76px]">
+    <div class="max-w-[1140px] mx-auto px-6 flex flex-col items-center text-center">
+      <Eyebrow>Everything, on your own server</Eyebrow>
+      <h2 class="text-[2rem] font-extrabold tracking-[-0.02em] mt-2.5">A full meeting-intelligence stack</h2>
+      <p class="text-mut max-w-[40rem] mt-2.5">From raw audio to speaker-labelled transcripts, minutes, actions, and a chat assistant grounded in your own meetings.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-[18px] mt-11 text-left w-full">
+        {features.map((f) => <FeatureCard icon={f.icon} title={f.title} blurb={f.blurb} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-[76px] bg-bg2 border-y border-line">
+    <div class="max-w-[1140px] mx-auto px-6 flex flex-col items-center text-center">
+      <Eyebrow>How it works</Eyebrow>
+      <h2 class="text-[2rem] font-extrabold tracking-[-0.02em] mt-2.5">Audio in, understanding out</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-[22px] mt-11 text-left w-full">
+        <Step n={1} title="Capture">Record from your mic, capture Windows system audio via the desktop app, or upload existing audio files.</Step>
+        <Step n={2} title="Transcribe & diarize">A GPU worker runs WhisperX + pyannote and posts back speaker-labelled, timestamped segments in the background.</Step>
+        <Step n={3} title="Understand">Read, summarize, extract actions, generate minutes, and chat or search across everything you have recorded.</Step>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY BAND -->
+  <section class="py-[76px]">
+    <div class="max-w-[1140px] mx-auto px-6">
+      <div class="relative overflow-hidden rounded-[20px] border border-line p-[52px] text-center" style="background:linear-gradient(120deg,#0c1a1a,#0d1117)">
+        <div class="relative flex flex-col items-center">
+          <Eyebrow>Private by architecture</Eyebrow>
+          <h2 class="text-[2rem] font-extrabold tracking-[-0.02em] my-3">Nothing leaves your walls</h2>
+          <p class="text-mut max-w-[40rem] mb-6">Diariz runs as a handful of containers on your own machine. Transcription and diarization are fully local; summaries and chat use whatever OpenAI-compatible endpoint you point it at - including a local LLM. Ideal for regulated, sensitive, or air-gapped environments.</p>
+          <Button href="/download">Read the self-host guide</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENSING TEASER -->
+  <section class="py-[76px] bg-bg2 border-t border-line">
+    <div class="max-w-[1140px] mx-auto px-6 flex flex-col items-center text-center">
+      <Eyebrow>Licensing</Eyebrow>
+      <h2 class="text-[2rem] font-extrabold tracking-[-0.02em] mt-2.5 mb-3">Free to self-host. Commercial when you need it.</h2>
+      <p class="text-mut max-w-[40rem] mb-6">Personal, academic, and non-profit use is free under AGPLv3. For-profit use without copyleft obligations needs a commercial licence.</p>
+      <Button href="/licensing" variant="ghost">See licensing</Button>
+    </div>
+  </section>
+</Base>

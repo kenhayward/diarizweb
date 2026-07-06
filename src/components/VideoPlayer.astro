@@ -1,0 +1,18 @@
+---
+interface Props { src?: string; poster?: string; }
+const { src, poster } = Astro.props;
+---
+<div class="relative rounded-[18px] overflow-hidden border border-line" style="box-shadow:0 40px 80px #000b; aspect-ratio:16/9; background:radial-gradient(70% 90% at 30% 20%,#0c3b3a,#0a0e14 70%)">
+  {src ? (
+    <video class="w-full h-full object-cover" controls poster={poster} preload="none">
+      <source src={src} type="video/mp4" />
+    </video>
+  ) : (
+    <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
+      <div class="w-[84px] h-[84px] rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#22b7b5,#f39a2b); box-shadow:0 12px 40px #22b7b566">
+        <svg width="30" height="34" viewBox="0 0 30 34" style="margin-left:5px"><path d="M0 0l30 17L0 34z" fill="#04201f"/></svg>
+      </div>
+      <span class="text-[#cbd5e1] font-semibold text-[0.95rem] px-3.5 py-1.5 rounded-full border border-line" style="background:#0009">Teaser video - coming soon</span>
+    </div>
+  )}
+</div>

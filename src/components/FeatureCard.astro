@@ -1,0 +1,9 @@
+---
+interface Props { icon: string; title: string; blurb: string; }
+const { icon, title, blurb } = Astro.props;
+---
+<div class="lift bg-card border border-line rounded-2xl p-6">
+  <div class="w-[42px] h-[42px] rounded-[10px] flex items-center justify-center mb-3.5 text-xl" style="background:#22b7b51f">{icon}</div>
+  <h3 class="text-[1.05rem] mb-1.5 font-semibold text-tx">{title}</h3>
+  <p class="text-mut text-[0.9rem]">{blurb}</p>
+</div>

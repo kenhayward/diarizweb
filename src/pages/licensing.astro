@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import LicenseCard from '../components/LicenseCard.astro';
+
+const caveats = [
+  ['Transcription & diarization', 'Whisper large-v3 (MIT) and the pyannote models are MIT-licensed. They are gated on Hugging Face (accept the terms, supply an HF token) - gating is an access step, not a licence restriction. Clear for commercial use.'],
+  ['Speaker identification / voiceprints', 'Cross-recording speaker ID uses SpeechBrain ECAPA embeddings. The code is Apache-2.0 but the weights are trained on VoxCeleb (research / non-commercial). For commercial use, get your own legal read, swap the embedder for commercially-cleared weights, or disable the feature. Voiceprints are biometric data - enrol only with consent.'],
+  ['Object storage (MinIO)', 'MinIO is AGPL-3.0. Used unmodified as a separate container it does not impose copyleft on Diariz’s own code; if AGPL is a concern, point storage at any S3-compatible store instead.'],
+  ['Summaries & chat', 'These send transcript text to whatever OpenAI-compatible endpoint you configure; that provider’s terms govern the text you send. Point it at a local LLM to keep everything in-house.'],
+  ['Uploaded audio formats', 'Decoding is ffmpeg in the worker. Royalty-free formats (WAV, FLAC, Ogg, Opus, WebM) plus MP3 always pass; M4A/AAC still carries patents and can be disabled for maximum caution.'],
+];
+---
+<Base title="Licensing - Diariz" active="licensing" description="Diariz is dual-licensed: free under AGPLv3 for personal, academic, and non-profit use; commercial licence available for for-profit use.">
+  <header class="glow-hero relative text-center pt-[70px] pb-9 overflow-hidden">
+    <div class="relative max-w-[1140px] mx-auto px-6">
+      <Eyebrow>Licensing</Eyebrow>
+      <h1 class="text-[3rem] font-black tracking-[-0.03em] mt-4 mb-3.5">Free to self-host. <span class="grad">Commercial when you need it.</span></h1>
+      <p class="text-mut text-[1.12rem] max-w-[40rem] mx-auto">Diariz is dual-licensed. Choose the option that fits your use.</p>
+    </div>
+  </header>
+
+  <section class="py-12">
+    <div class="max-w-[1140px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-[18px]">
+      <LicenseCard title="Open Source" price="GNU AGPLv3 - free forever" items={["Personal, academic, and non-profit use","Full source, self-hosted, no seat limits","Modify and extend under AGPLv3"]} />
+      <LicenseCard title="Commercial" price="Private licence for for-profit use" pro items={["Use without AGPLv3 copyleft obligations","Custom terms and exceptions","Talk to us: ken@stocks-hayward.com"]} />
+    </div>
+  </section>
+
+  <section class="py-12 bg-bg2 border-y border-line">
+    <div class="max-w-[1140px] mx-auto px-6">
+      <h2 class="text-[1.6rem] font-extrabold tracking-[-0.02em] mb-2">Before you request a commercial licence</h2>
+      <p class="text-mut mb-8 max-w-[46rem]">A few parts of the ML/storage stack carry caveats worth understanding. This is a summary for orientation, not legal advice.</p>
+      <div class="flex flex-col gap-4">
+        {caveats.map(([h, body]) => (
+          <div class="bg-card border border-line rounded-xl p-5">
+            <h3 class="text-tx font-semibold mb-1.5">{h}</h3>
+            <p class="text-mut text-[0.92rem]">{body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-mut mt-8">To discuss commercial licensing, custom terms, or an exception, contact <a class="text-teal-lt hover:text-white" href="mailto:ken@stocks-hayward.com">ken@stocks-hayward.com</a>.</p>
+    </div>
+  </section>
+</Base>

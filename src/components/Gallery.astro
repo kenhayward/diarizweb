@@ -1,0 +1,59 @@
+---
+import { shots, categories } from '../data/screenshots.ts';
+---
+<div class="flex gap-2.5 justify-center flex-wrap mt-6" id="chips">
+  {categories.map((c, i) => (
+    <button data-cat={c.key} class:list={["chip px-4 py-1.5 rounded-full border border-line text-mut text-[0.85rem] font-semibold", i === 0 && "chip-on"]}>{c.label}</button>
+  ))}
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-9 text-left" id="grid">
+  {shots.map((s) => (
+    <button class="shot lift bg-card border border-line rounded-2xl overflow-hidden text-left" data-category={s.category} data-src={s.src} data-title={s.title}>
+      <div class="relative aspect-[16/10] bg-cover bg-center" style={`background-image:url('${s.src}'), linear-gradient(135deg,#0f1a24,#0b1017)`}>
+        <div class="absolute top-0 left-0 right-0 h-[6px]" style="background:linear-gradient(90deg,#22b7b5,#f39a2b);opacity:.85"></div>
+      </div>
+      <div class="px-4 py-3.5">
+        <h3 class="text-tx text-[0.98rem] mb-0.5 font-semibold">{s.title}</h3>
+        <p class="text-mut text-[0.83rem]">{s.caption}</p>
+      </div>
+    </button>
+  ))}
+</div>
+
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-6" style="background:#000000d9">
+  <div class="max-w-[1100px] w-full">
+    <img id="lightbox-img" alt="" class="w-full rounded-xl border border-line" />
+    <p id="lightbox-cap" class="text-center text-mut mt-3"></p>
+  </div>
+</div>
+
+<style>
+  .chip { cursor:pointer; }
+  .chip-on { background:#22b7b51f; border-color:#22b7b55c; color:var(--color-teal-lt); }
+</style>
+
+<script>
+  import { shouldShow } from '../lib/gallery.ts';
+
+  const chips = document.querySelectorAll<HTMLButtonElement>('#chips .chip');
+  const tiles = document.querySelectorAll<HTMLElement>('#grid .shot');
+  const lb = document.getElementById('lightbox')!;
+  const lbImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lbCap = document.getElementById('lightbox-cap')!;
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const active = chip.dataset.cat!;
+    chips.forEach((c) => c.classList.toggle('chip-on', c === chip));
+    tiles.forEach((t) => { t.style.display = shouldShow(t.dataset.category!, active) ? '' : 'none'; });
+  }));
+
+  tiles.forEach((tile) => tile.addEventListener('click', () => {
+    lbImg.src = tile.dataset.src!;
+    lbImg.alt = tile.dataset.title!;
+    lbCap.textContent = tile.dataset.title!;
+    lb.style.display = 'flex';
+  }));
+  lb.addEventListener('click', () => { lb.style.display = 'none'; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.style.display = 'none'; });
+</script>

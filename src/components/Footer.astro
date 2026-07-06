@@ -1,0 +1,32 @@
+---
+const GITHUB = 'https://github.com/kenhayward/Diariz';
+const cols = [
+  { h: 'Product', links: [['Features','/features'],['How it works','/#how'],['Download','/download'],['Screenshots','/screenshots']] },
+  { h: 'Develop', links: [['GitHub', GITHUB],['Documentation', GITHUB + '#readme'],['Self-host guide','/download'],['Worker / GPU', GITHUB]] },
+  { h: 'Legal', links: [['Licensing','/licensing'],['AGPLv3','https://www.gnu.org/licenses/agpl-3.0.html'],['Commercial','/licensing'],['Contact','mailto:ken@stocks-hayward.com']] },
+];
+---
+<footer class="border-t border-line py-12 text-mut text-[0.9rem]">
+  <div class="max-w-[1140px] mx-auto px-6">
+    <div class="flex justify-between flex-wrap gap-8">
+      <div class="max-w-[280px]">
+        <div class="flex items-center gap-2.5 font-extrabold text-lg text-tx mb-3">
+          <img src="/logo.png" alt="Diariz" width="30" height="30" /> Diariz
+        </div>
+        <p>Self-hosted meeting transcription, diarization, and AI - on infrastructure you own.</p>
+      </div>
+      {cols.map((c) => (
+        <div>
+          <h4 class="text-white text-[0.85rem] mb-3 uppercase tracking-[0.1em]">{c.h}</h4>
+          {c.links.map(([label, href]) => (
+            <a href={href} class="block mb-2 hover:text-white">{label}</a>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="mt-9 pt-6 border-t border-line flex justify-between flex-wrap gap-2.5">
+      <span>&copy; 2026 Diariz. Dual-licensed AGPLv3 / commercial.</span>
+      <span>Built for people who keep their own data.</span>
+    </div>
+  </div>
+</footer>
