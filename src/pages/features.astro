@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Button from '../components/Button.astro';
+import { features } from '../data/features.ts';
+
+const groups = [
+  { title: 'Capture & transcribe', eyebrow: 'The core', keys: ['Transcribe & diarize', 'Identify speakers', 'Action items'] },
+  { title: 'Understand your meetings', eyebrow: 'AI, grounded in your data', keys: ['Summaries & minutes', 'Chat across meetings', 'Semantic search', 'Connect Claude (MCP)'] },
+  { title: 'Run it your way', eyebrow: 'Ownership & control', keys: ['Calendar-aware', 'Multi-user & private'] },
+];
+const byTitle = (t) => features.find((f) => f.title === t);
+---
+<Base title="Features - Diariz" active="features" description="Everything Diariz does: transcription, diarization, speaker identification, summaries, minutes, chat, semantic search, MCP, and self-hosted privacy.">
+  <header class="glow-hero relative text-center pt-[70px] pb-9 overflow-hidden">
+    <div class="relative max-w-[1140px] mx-auto px-6">
+      <Eyebrow>Features</Eyebrow>
+      <h1 class="text-[3rem] font-black tracking-[-0.03em] mt-4 mb-3.5">Everything, <span class="grad">on your own server</span></h1>
+      <p class="text-mut text-[1.12rem] max-w-[40rem] mx-auto">A full meeting-intelligence stack you host yourself - from raw audio to cited answers.</p>
+    </div>
+  </header>
+
+  {groups.map((g, i) => (
+    <section class:list={["py-14", i % 2 === 1 && "bg-bg2 border-y border-line"]}>
+      <div class="max-w-[1140px] mx-auto px-6">
+        <Eyebrow>{g.eyebrow}</Eyebrow>
+        <h2 class="text-[1.7rem] font-extrabold tracking-[-0.02em] mt-2 mb-8">{g.title}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-[18px]">
+          {g.keys.map((k) => { const f = byTitle(k); return f && <FeatureCard icon={f.icon} title={f.title} blurb={f.blurb} />; })}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="py-16 text-center">
+    <div class="max-w-[1140px] mx-auto px-6">
+      <h2 class="text-[2rem] font-extrabold tracking-[-0.02em] mb-2.5">Ready to run it yourself?</h2>
+      <p class="text-mut mb-6">Spin up the whole stack with one command.</p>
+      <Button href="/download">Get started</Button>
+    </div>
+  </section>
+</Base>
