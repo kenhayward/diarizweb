@@ -1,0 +1,9 @@
+---
+interface Props { n: number; title: string; }
+const { n, title } = Astro.props;
+---
+<div class="relative p-6 border border-line rounded-2xl" style="background:linear-gradient(180deg,#0f1622,#0b1017)">
+  <div class="text-[0.8rem] font-extrabold w-[30px] h-[30px] rounded-lg flex items-center justify-center mb-3.5" style="color:#04201f;background:linear-gradient(90deg,#22b7b5,#f39a2b)">{n}</div>
+  <h3 class="mb-1.5 text-tx font-semibold">{title}</h3>
+  <p class="text-mut text-[0.9rem]"><slot /></p>
+</div>
