@@ -20,9 +20,9 @@ const GITHUB = 'https://github.com/kenhayward/Diariz';
         <Button href="/download">Get started</Button>
         <Button href={GITHUB} variant="ghost">&#9733; Star on GitHub</Button>
       </div>
-      <Terminal class="mt-9"><span style="color:#6e7681"># one command to run the whole stack</span>
-<span style="color:#6e7681">$</span> git clone https://github.com/kenhayward/Diariz
-<span style="color:#6e7681">$</span> cd Diariz/deploy && docker compose up -d</Terminal>
+      <Terminal class="mt-9" code={`# one command to run the whole stack
+$ git clone https://github.com/kenhayward/Diariz
+$ cd Diariz/deploy && docker compose up -d`} />
       <div class="flex gap-6 justify-center flex-wrap mt-9 text-mut text-[0.85rem] font-semibold">
         <span class="flex items-center gap-1.5"><i class="w-1.5 h-1.5 rounded-full bg-teal"></i> Speaker diarization</span>
         <span class="flex items-center gap-1.5"><i class="w-1.5 h-1.5 rounded-full bg-teal"></i> Runs on GPU or CPU</span>

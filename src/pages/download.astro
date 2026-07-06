@@ -18,11 +18,11 @@ const RELEASES = GITHUB + '/releases';
   <section class="py-12">
     <div class="max-w-[1140px] mx-auto px-6">
       <h2 class="text-[1.6rem] font-extrabold tracking-[-0.02em] mb-4 text-center">Docker Compose</h2>
-      <Terminal><span style="color:#6e7681"># clone and start everything</span>
-<span style="color:#6e7681">$</span> git clone https://github.com/kenhayward/Diariz
-<span style="color:#6e7681">$</span> cd Diariz/deploy
-<span style="color:#6e7681">$</span> cp .env.example .env   <span style="color:#6e7681"># set JWT_KEY, CALLBACK_SECRET, HF_TOKEN, seed user</span>
-<span style="color:#6e7681">$</span> docker compose up -d   <span style="color:#6e7681"># web UI on :8081, API on :8080</span></Terminal>
+      <Terminal wide code={`# clone and start everything
+$ git clone https://github.com/kenhayward/Diariz
+$ cd Diariz/deploy
+$ cp .env.example .env   # set JWT_KEY, CALLBACK_SECRET, HF_TOKEN, seed user
+$ docker compose up -d   # web UI on :8081, API on :8080`} />
       <p class="text-mut text-center text-[0.9rem] mt-4">Diarization needs a Hugging Face token with the pyannote terms accepted. GPU (NVIDIA) is recommended; CPU works with <code>WORKER_DEVICE=cpu</code>. AMD ROCm has an experimental compose file.</p>
       <div class="text-center mt-6">
         <Button href={GITHUB} variant="ghost">&#9733; View on GitHub</Button>
