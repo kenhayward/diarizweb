@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Button from '../components/Button.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
+import Gallery from '../components/Gallery.astro';
+---
+<Base title="Screenshots & video - Diariz" active="screenshots" description="See Diariz in action: a short tour and a screen-by-screen look at transcripts, speakers, minutes, chat, and admin.">
+  <header class="glow-hero relative text-center pt-[70px] pb-8 overflow-hidden">
+    <div class="relative max-w-[1140px] mx-auto px-6">
+      <Eyebrow>See it in action</Eyebrow>
+      <h1 class="text-[3rem] font-black tracking-[-0.03em] mt-4 mb-3.5">A <span class="grad">closer look</span> at Diariz</h1>
+      <p class="text-mut text-[1.12rem] max-w-[38rem] mx-auto">Watch the tour, then browse the interface screen by screen.</p>
+    </div>
+  </header>
+
+  <div class="py-5">
+    <div class="max-w-[1140px] mx-auto px-6">
+      <VideoPlayer />
+      <p class="text-center text-mut text-[0.85rem] mt-3.5">Teaser video drops in here (self-hosted MP4 or an embed).</p>
+    </div>
+  </div>
+
+  <section class="py-14">
+    <div class="max-w-[1140px] mx-auto px-6 flex flex-col items-center text-center">
+      <Eyebrow>Gallery</Eyebrow>
+      <h2 class="text-[2.1rem] font-black tracking-[-0.025em] mt-2.5">Every screen, up close</h2>
+      <div class="w-full"><Gallery /></div>
+    </div>
+  </section>
+
+  <section class="py-14 text-center">
+    <div class="max-w-[1140px] mx-auto px-6">
+      <h2 class="text-[2rem] font-extrabold tracking-[-0.02em] mb-2.5">Ready to run it yourself?</h2>
+      <p class="text-mut mb-6">Spin up the whole stack with one command.</p>
+      <Button href="/download">Get started</Button>
+    </div>
+  </section>
+</Base>
