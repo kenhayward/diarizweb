@@ -1,12 +1,31 @@
 ---
-interface Props { class?: string; }
-const { class: cls = '' } = Astro.props;
+interface Props { code: string; class?: string; wide?: boolean; }
+const { code, class: cls = '', wide = false } = Astro.props;
+const lines = code.split('\n');
+
+// Split a line into coloured segments: grey for the `$` prompt and `#` comments,
+// green (the default terminal colour) for the command itself.
+function segs(line: string) {
+  if (line.trimStart().startsWith('#')) return [{ t: line, grey: true }];
+  const out: { t: string; grey: boolean }[] = [];
+  let rest = line;
+  const prompt = rest.match(/^\s*\$\s/);
+  if (prompt) { out.push({ t: prompt[0], grey: true }); rest = rest.slice(prompt[0].length); }
+  const ci = rest.indexOf('#');
+  if (ci >= 0) { out.push({ t: rest.slice(0, ci), grey: false }); out.push({ t: rest.slice(ci), grey: true }); }
+  else out.push({ t: rest, grey: false });
+  return out;
+}
 ---
-<div class:list={["max-w-[560px] mx-auto text-left rounded-xl overflow-hidden border border-line", cls]} style="background:#010409; box-shadow:0 30px 60px #000a">
+<div class:list={[wide ? "max-w-[760px]" : "max-w-[560px]", "mx-auto text-left rounded-xl overflow-hidden border border-line", cls]} style="background:#010409; box-shadow:0 30px 60px #000a">
   <div class="flex gap-1.5 px-3.5 py-2.5 border-b border-line" style="background:#0d1117">
     <i class="w-[11px] h-[11px] rounded-full" style="background:#ff5f56"></i>
     <i class="w-[11px] h-[11px] rounded-full" style="background:#ffbd2e"></i>
     <i class="w-[11px] h-[11px] rounded-full" style="background:#27c93f"></i>
   </div>
-  <pre class="px-4.5 py-4 text-[0.86rem] whitespace-pre-wrap" style="font-family:ui-monospace,Menlo,Consolas,monospace;color:#7ee787;padding:16px 18px"><slot /></pre>
+  <div class="overflow-x-auto text-[0.86rem]" style="font-family:ui-monospace,Menlo,Consolas,monospace;color:#7ee787;padding:16px 18px">
+    {lines.map((line) => (
+      <div class="whitespace-pre leading-6">{segs(line).map((s) => <span style={s.grey ? 'color:#6e7681' : ''}>{s.t}</span>)}</div>
+    ))}
+  </div>
 </div>
