@@ -6,7 +6,7 @@ import Button from '../components/Button.astro';
 const GITHUB = 'https://github.com/kenhayward/Diariz';
 const RELEASES = GITHUB + '/releases';
 ---
-<Base title="Download - Diariz" active="download" description="Run Diariz yourself: one docker compose command for the full stack, plus the Windows desktop app.">
+<Base title="Download - Diariz" active="download" description="Run Diariz yourself: one docker compose command for the full stack, plus the Windows and macOS desktop apps.">
   <header class="glow-hero relative text-center pt-[70px] pb-9 overflow-hidden">
     <div class="relative max-w-[1140px] mx-auto px-6">
       <Eyebrow>Download & self-host</Eyebrow>
@@ -36,6 +36,11 @@ $ docker compose up -d   # web UI on :8081, API on :8080`} />
         <h3 class="text-tx font-semibold text-[1.15rem] mb-1.5">Windows desktop app</h3>
         <p class="text-mut text-[0.92rem] mb-4">A system-tray shell that captures your mic and Windows system/loopback audio, records from the tray, and auto-updates. Point it at your server on first run.</p>
         <Button href={RELEASES}>Download installer</Button>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-7">
+        <h3 class="text-tx font-semibold text-[1.15rem] mb-1.5">macOS desktop app <span class="text-mut font-normal text-[0.8rem] align-middle">- beta</span></h3>
+        <p class="text-mut text-[0.92rem] mb-4">A menu-bar shell that captures your mic and system audio (macOS 13+, via Screen Recording) and records from the menu bar. Early unsigned build: open it with right-click &rarr; Open the first time. Point it at your server on first run.</p>
+        <Button href={RELEASES}>Download .dmg</Button>
       </div>
       <div class="bg-card border border-line rounded-2xl p-7">
         <h3 class="text-tx font-semibold text-[1.15rem] mb-1.5">Requirements</h3>
